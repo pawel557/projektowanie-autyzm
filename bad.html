@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zła wersja — antywzorzec dostępności</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Papyrus", fantasy;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #ff00ff 0,
+          #ff00ff 20px,
+          #00ffff 20px,
+          #00ffff 40px
+        );
+      color: yellow;
+      overflow-x: hidden;
+    }
+
+    #warning {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #111827;
+      color: white;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+    }
+
+    #warning div {
+      max-width: 620px;
+      background: #1f2937;
+      padding: 32px;
+      border-radius: 16px;
+    }
+
+    #warning button {
+      background: #dc2626;
+      color: white;
+      border: 0;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page {
+      display: none;
+    }
+
+    body.demo-on .page {
+      display: block;
+    }
+
+    body.demo-on #warning {
+      display: none;
+    }
+
+    header {
+      background: lime;
+      color: red;
+      text-align: center;
+      padding: 8px;
+      animation: blink 0.8s infinite;
+      border: 12px dotted blue;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8vw, 5rem);
+      text-shadow: 5px 5px black, -5px -5px red;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      position: fixed;
+      right: 10px;
+      top: 80px;
+      width: 180px;
+      background: black;
+      border: 6px dashed yellow;
+      z-index: 20;
+      transform: rotate(5deg);
+    }
+
+    nav a {
+      display: block;
+      color: #00ff00;
+      background: #ff0000;
+      margin: 6px;
+      padding: 5px;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    nav a:nth-child(2n) {
+      background: blue;
+      color: fuchsia;
+    }
+
+    .ticker {
+      white-space: nowrap;
+      overflow: hidden;
+      background: red;
+      color: white;
+      font-size: 2rem;
+      animation: slide 6s linear infinite;
+      padding: 8px;
+    }
+
+    main {
+      width: 100%;
+      padding: 20px;
+      column-count: 3;
+      column-gap: 5px;
+    }
+
+    section {
+      background: rgba(0,0,0,0.35);
+      border: 8px ridge orange;
+      margin: 12px;
+      padding: 8px;
+      transform: rotate(-1deg);
+    }
+
+    section:nth-child(even) {
+      transform: rotate(2deg);
+      background: rgba(255,255,0,0.35);
+      color: #00ff00;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.05;
+      text-align: justify;
+    }
+
+    .tiny {
+      font-size: 8px;
+      color: #eeeeee;
+      background: #f0f0f0;
+    }
+
+    .fake-button {
+      display: inline-block;
+      background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta);
+      color: black;
+      padding: 4px 7px;
+      margin: 3px;
+      border-radius: 0;
+      font-size: 11px;
+      cursor: crosshair;
+      animation: spin 2s linear infinite;
+    }
+
+    .popup {
+      position: fixed;
+      left: 5%;
+      bottom: 8%;
+      background: yellow;
+      color: red;
+      width: 280px;
+      padding: 12px;
+      z-index: 30;
+      border: 10px solid fuchsia;
+      animation: jump 1.2s infinite;
+    }
+
+    .ad {
+      position: fixed;
+      left: 40%;
+      top: 42%;
+      background: #00ff00;
+      color: #ff00ff;
+      padding: 20px;
+      border: 10px dotted red;
+      z-index: 25;
+      animation: blink 1s infinite;
+    }
+
+    form {
+      background: black;
+      color: red;
+      padding: 10px;
+    }
+
+    input {
+      width: 80px;
+      background: yellow;
+      color: white;
+      border: 1px solid yellow;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.25; }
+    }
+
+    @keyframes slide {
+      from { transform: translateX(100%); }
+      to { transform: translateX(-100%); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes jump {
+      0% { transform: translate(0,0); }
+      50% { transform: translate(80px,-60px); }
+      100% { transform: translate(0,0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="warning">
+    <div>
+      <h1>Ostrzeżenie</h1>
+      <p>
+        Ta strona jest celowym antywzorcem. Zawiera intensywne kolory,
+        migające elementy, chaotyczny układ i trudną nawigację.
+      </p>
+      <p>
+        Otwórz ją tylko w celach edukacyjnych.
+      </p>
+      <button id="start">Pokaż zły przykład</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <header>
+      <h1>SUPER WAŻNA STRONA!!! KLIKNIJ WSZYSTKO TERAZ!!!</h1>
+    </header>
+
+    <nav>
+      <a href="#a">klik</a>
+      <a href="#c">tu</a>
+      <a href="#b">coś</a>
+      <a href="#formularz">formularz???</a>
+      <a href="#x">tajemnica</a>
+    </nav>
+
+    <div class="ticker">
+      PROMOCJA! UWAGA! NOWOŚĆ! NIE CZYTAJ, KLIKNIJ! ALERT! ALERT! ALERT!
+    </div>
+
+    <div class="ad">
+      AUTOPLAY! REKLAMA! NIE DA SIĘ ZAMKNĄĆ!
+    </div>
+
+    <main>
+      <section id="a">
+        <h2>Wszystko naraz</h2>
+        <p>
+          Ta sekcja ma za dużo informacji, zbyt małe odstępy, chaotyczne kolory
+          i brak jasnego celu. Użytkownik nie wie, gdzie patrzeć, co jest ważne
+          i co powinien zrobić jako pierwsze.
+        </p>
+        <span class="fake-button">Kliknij tutaj</span>
+        <span class="fake-button">Nie klikaj tutaj</span>
+        <span class="fake-button">Może tutaj?</span>
+      </section>
+
+      <section id="b">
+        <h2>Niejasne komunikaty</h2>
+        <p>
+          Coś poszło nie tak. Albo dobrze. Albo źle. Spróbuj później,
+          chyba że teraz. Ten tekst celowo jest nieprecyzyjny.
+        </p>
+        <p class="tiny">
+          Bardzo mały tekst o niskim kontraście. Osoba z trudnościami wzrokowymi
+          albo poznawczymi prawdopodobnie będzie miała problem z jego odczytaniem.
+        </p>
+      </section>
+
+      <section id="c">
+        <h2>Ściana tekstu</h2>
+        <p>
+          Bardzo długi, zbity akapit bez sensownego podziału. Bardzo długi,
+          zbity akapit bez sensownego podziału. Bardzo długi, zbity akapit bez
+          sensownego podziału. Bardzo długi, zbity akapit bez sensownego
+          podziału. Bardzo długi, zbity akapit bez sensownego podziału.
+        </p>
+      </section>
+
+      <section id="formularz">
+        <h2>Formularz bez pomocy</h2>
+        <form>
+          <label>?</label>
+          <input type="text" />
+          <label>???</label>
+          <input type="text" />
+          <button type="submit">OK</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="popup">
+      NAGŁE OKNO! Przeszkadzam w czytaniu i zasłaniam treść.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("start").addEventListener("click", () => {
+      document.body.classList.add("demo-on");
+
+      // Celowy antywzorzec: nagły dźwięk po kliknięciu.
+      // Przeglądarki zwykle blokują prawdziwy autoplay bez interakcji użytkownika.
+      const audioContext = new AudioContext();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "square";
+      oscillator.frequency.value = 440;
+      gain.gain.value = 0.04;
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+
+      setTimeout(() => {
+        oscillator.stop();
+        audioContext.close();
+      }, 700);
+    });
+  </script>
+</body>
+</html>
